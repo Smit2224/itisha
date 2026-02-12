@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Itisha 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    background: radial-gradient(circle at bottom, #020111 0%, #000000 80%);
+}
+
+/* stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.container, .letterPage {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 20px;
+    max-width: 400px;
+    margin: auto;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    width: 140px;
+}
+
+.yes { background-color: #4CAF50; }
+.no { background-color: #f44336; }
+
+#secret {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 2s forwards;
+}
+
+.letterPage {
+    display: none;
+}
+
+.letterBox {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+    <h1>Hello Itisha 🌙</h1>
+    <p id="line1"></p>
+    <p id="line2"></p>
+
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" onclick="noClicked()">NO 😢</button>
+
+    <p id="secret">You just made me the happiest person ✨💌</p>
+</div>
+
+<div class="letterPage" id="page2">
+    <h1>💌 A Letter For You</h1>
+    <div class="letterBox">
+        Dear Itisha,<br><br>
+        You are one of the most special people in my life.  
+        Every laugh, every moment, every memory with you  
+        means more than words can explain.<br><br>
+        I’m really lucky to call you my best friend.  
+        And I hope we stay like this forever 🌌💖<br><br>
+        — Smit 😌
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const text1 = "You are my favorite star in this sky ✨";
+const text2 = "Will you be my best friend forever? 💫";
+
+function typeEffect(id, text, speed, callback) {
+    let i = 0;
+    function typing() {
+        if (i < text.length) {
+            document.getElementById(id).innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        } else if (callback) callback();
+    }
+    typing();
+}
+
+window.onload = function() {
+    typeEffect("line1", text1, 60, function() {
+        typeEffect("line2", text2, 60);
+    });
+
+    // generate stars
+    for (let i = 0; i < 120; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(star);
+    }
+};
+
+function fireworks() {
+    const end = Date.now() + 2000;
+    (function frame() {
+        confetti({ particleCount: 6, angle: 60, spread: 80, origin: { x: 0 } });
+        confetti({ particleCount: 6, angle: 120, spread: 80, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+    }());
+}
+
+function yesClicked() {
+    fireworks();
+    confetti({ particleCount: 200, spread: 120, origin: { y: 0.6 } });
+
+    document.getElementById("secret").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "block";
+    }, 2000);
+}
+
+function noClicked() {
+    alert("Nice try 😜 destiny says YES!");
+}
+</script>
+
+</body>
+</html>
